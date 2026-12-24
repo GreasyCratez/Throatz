@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "throatz",
+  "kind": "effect",
+  "style": "pitch-vocal",
+  "family": "Multi",
+  "tags": ["vocal", "formant", "harmonizer", "doubler", "vocoder", "talkbox", "pitch-correction", "circuit-bent"],
+  "clap": ["audio-effect", "pitch-shifter", "multi-effects", "stereo"],
+  "vst3": "Fx|Pitch Shift|Modulation"
+}

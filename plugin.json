@@ -1,0 +1,47 @@
+{
+  "name": "Throatz",
+  "manufacturer": "GreasyCratez",
+  "author": "GreasyCratez",
+  "version": "0.1.0",
+  "sdk-version": "1.2",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "Thrz",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "Throatz",
+  "knobs": [
+    {
+      "parameter": 2,
+      "label": "Pitch"
+    },
+    {
+      "parameter": 3,
+      "label": "Formant"
+    },
+    {
+      "parameter": 1,
+      "label": "Mix"
+    }
+  ],
+  "shiftKnobs": [
+    {
+      "parameter": 7,
+      "label": "Doubler"
+    },
+    {
+      "parameter": 8,
+      "label": "Vocoder"
+    },
+    {
+      "parameter": 6,
+      "label": "Harmony"
+    }
+  ],
+  "file32": "VST/throatz-arm32.so",
+  "file64": "VST/throatz-arm64.so",
+  "description": "A voice changer for vocals and anything else that sings. Pitch and formant move apart from each other, with natural, tuned and robot modes; three harmony singers that stay in key; two to eight doubles with their own timing and throats; a 24-band vocoder, a talk box, a speech chip and a whisper, all in parallel; growl, rasp, breath, nose and a shaky old voice; freeze, stutter, drag and backwards in time with the song; ensemble, chopper, drive, echo, reverb and a BENT page.",
+  "url": "https://greasy.wtf/cratez",
+  "license": "MIT"
+}
