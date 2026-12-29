@@ -90,7 +90,7 @@ struct Ear {
 };
 
 struct Throat {                       // the ring, the marks and the ear
-    std::vector<float> ring, soft, side;
+    gc::Twin<float> ring, soft, side;        // two copies: a preset pick swaps them, it wipes nothing
     std::vector<Mark> marks;
     int64_t head = 0; int count = 0;                       // samples written; marks made
     float sr = 48000, polarity = 1; Ear ear; Coef cSoft; Svf sSoft;
@@ -104,12 +104,13 @@ struct Throat {                       // the ring, the marks and the ear
         clear();
     }
     void clear() {
-        std::fill(ring.begin(), ring.end(), 0.0f); std::fill(soft.begin(), soft.end(), 0.0f); std::fill(side.begin(), side.end(), 0.0f);
+        for (auto* b : { &ring, &soft, &side }) b->clear(kRing / 2);      // head starts there, below
         // a little history of silence, so nothing ever asks for a time before the beginning
         head = kRing / 2; count = 0; ear.clear(); sSoft = Svf{}; lastVoiced = double(head);
         for (int i = 0; i < 8; i++) { Mark m; m.at = double(head) - (8 - i) * 0.006 * sr; m.T = 0.006f * sr; marks[size_t(count++)] = m; }
     }
     void write(const float* mid, const float* sd, int n) {
+        for (auto* b : { &ring, &soft, &side }) b->tend(n);
         for (int i = 0; i < n; i++) {
             const size_t q = size_t((head + i) & kMask);
             ring[q] = mid[i]; side[q] = sd[i]; soft[q] = sSoft.low(cSoft, mid[i]);
@@ -266,7 +267,7 @@ struct Singer {
     }
     template <bool FINE>
     void play(const Throat& th, float* out, int n) {
-        const float* r = th.ring.data();
+        const float* r = &th.ring[0];
         for (auto& x : g) {
             if (!x.on) continue;
             int i = 0;

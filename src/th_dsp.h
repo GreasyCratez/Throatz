@@ -1,6 +1,7 @@
 // Throatz shared DSP parts: maths, band-limited waves, filters, envelopes, the ensemble, and phaser / tone / echo / reverb.
 // Our own code, taken over from Voxbotz and Velvetz (MIT). No allocation outside the constructors.
 #pragma once
+#include "gc_memory.h"
 #include "th_params.h"
 #include <algorithm>
 #include <array>
@@ -192,7 +193,7 @@ struct Ensemble {
 // ---- phaser, old tape, tone, echo, reverb -------------------------------------------------------------------------------
 struct Fx {
     static constexpr int kDl = 1 << 18, kRv = 16384, kTp = 4096;
-    std::vector<float> dl[2], rv[8], ap[4], tp[2];
+    gc::Twin<float> dl[2], rv[8], ap[4], tp[2];      // two copies: a preset pick swaps them, it wipes nothing
     int dlW = 0, rvW = 0, apW = 0, tpW = 0;
     float dlLp[2] = {0, 0}, rvLp[8] = {0}, rvPh = 0, lowS[2] = {0, 0}, highS[2] = {0, 0}, dlTime = 0, dc[2] = {0, 0};
     float phPh = 0, phZ[2][6] = {{0}, {0}}, phFb[2] = {0, 0}, phG[2] = {0, 0};
@@ -206,17 +207,17 @@ struct Fx {
         for (auto& b : tp) b.assign(kTp, 0.0f);
     }
     void clear() {
-        for (auto& b : dl) std::fill(b.begin(), b.end(), 0.0f);
-        for (auto& b : rv) std::fill(b.begin(), b.end(), 0.0f);
-        for (auto& b : ap) std::fill(b.begin(), b.end(), 0.0f);
-        for (auto& b : tp) std::fill(b.begin(), b.end(), 0.0f);
+        for (auto& b : dl) b.clear(size_t(dlW));
+        for (auto& b : rv) b.clear(size_t(rvW));
+        for (auto& b : ap) b.clear(size_t(apW));
+        for (auto& b : tp) b.clear(size_t(tpW));
         dlLp[0] = dlLp[1] = lowS[0] = lowS[1] = highS[0] = highS[1] = dc[0] = dc[1] = 0;
         for (float& v : rvLp) v = 0;
         for (auto& a : phZ) for (float& z : a) z = 0;
         phFb[0] = phFb[1] = 0; dlTime = 0; wowD = 0; hissEnv = 0;
         for (int i = 0; i < 2; i++) wLp[i] = wHp[i] = hLp[i] = Svf{};
     }
-    static float tap(const std::vector<float>& b, int w, float d, int mask) {
+    static float tap(const gc::Twin<float>& b, int w, float d, int mask) {
         int i = int(d);
         float f = d - i;
         float a = b[size_t((w - i) & mask)], c = b[size_t((w - i - 1) & mask)];
@@ -244,6 +245,10 @@ struct Fx {
         }
     }
     void process(float* L, float* R, int n, const Set& s) {
+        for (auto& b : dl) b.tend(n);
+        for (auto& b : rv) b.tend(n);
+        for (auto& b : ap) b.tend(n);
+        for (auto& b : tp) b.tend(n);
         const float k = sr / 44100.0f;
         static const float len[8] = {1423, 1637, 1877, 2141, 2399, 2687, 2957, 3251};
         static const float apLen[4] = {347, 113, 397, 131};

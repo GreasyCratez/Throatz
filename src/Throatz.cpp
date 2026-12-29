@@ -27,7 +27,7 @@ class Throatz : public mpc::Plugin {
     static mpc::PluginInfo info() {
         mpc::PluginInfo i;
         i.name = "Throatz"; i.vendor = "GreasyCratez"; i.uniqueId = MPC_FOURCC('T', 'h', 'r', 'z');
-        i.version = 1000;                               // 0.1.0
+        i.version = 1010;                               // 0.1.1
         i.isInstrument = false; i.numInputs = 2; i.numOutputs = 2; i.wantsMidi = false; i.sendsMidi = false;
         i.tailSamples = 0;
         return i;

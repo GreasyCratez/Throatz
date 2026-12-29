@@ -5,7 +5,7 @@ Q-Link column each parameter is on, and src/th_params.h for the engine. tools/ma
 """
 import json, pathlib
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 UID = "Thrz"
 DESCRIPTION = ("A voice changer for vocals and anything else that sings. Pitch and formant move apart from each other, with natural, tuned "
                "and robot modes; three harmony singers that stay in key; two to eight doubles with their own timing and throats; a 24-band "

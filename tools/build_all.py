@@ -54,7 +54,7 @@ def main():
     if (hand/'tools/logo_check.py').exists():run(py,hand/'tools/logo_check.py',root)
     run(py,builder,root,log='sdk.log')
     checks=[([sim,dll,'test','--wav','build/test.wav'],'host.log'),([py,sdk/'tools/preview_ui.py',root],'preview.log')]
-    if report.exists():checks+=[([report,dll],'preset.log')]
+    if report.exists():checks+=[([report,dll,'--changed'],'preset.log')]
     else:print('Preset reporting checker unavailable. Run before release.')
     together(*checks)
     dest=root/'docs/skin-preview/sdk';dest.mkdir(exist_ok=True,parents=True)   # the SDK's own render of the skin files
